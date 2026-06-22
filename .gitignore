@@ -1,1 +1,5 @@
 node_modules
+
+# Scratch and local-only docs
+docs/
+skills_context_pack_*.md
