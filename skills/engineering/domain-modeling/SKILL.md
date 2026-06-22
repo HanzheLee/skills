@@ -57,6 +57,18 @@ When domain relationships are being discussed, stress-test them with specific sc
 
 When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible — which is right?"
 
+### Capture artifact contracts
+
+When a step processes data (a parser, a pipeline stage, an indexer), don't just record the terminology — record the **artifact contract**. Add it to `CONTEXT.md` under a dedicated `## Artifact contracts` heading, kept separate from the glossary:
+
+- **Input sources and formats** — what files or streams feed in, and their shape.
+- **Output artifact schema** — what the stage produces, field by field.
+- **Red lines and invariants** — what must always be true (uniqueness, nullability, mutual exclusion).
+- **Primary keys and relationships** — how rows identify themselves and refer to each other.
+- **Eligibility / quarantine rules** — which rows are included, which are set aside, and on what condition (use generic placeholders like `<eligibility rule>` until the real rule is named).
+
+A glossary entry names a thing; an artifact contract pins down its shape. Both belong in `CONTEXT.md`, but they are different sections.
+
 ### Update CONTEXT.md inline
 
 When a term is resolved, update `CONTEXT.md` right there. Don't batch these up — capture them as they happen. Use the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
