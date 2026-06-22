@@ -6,6 +6,8 @@ Developing real applications is hard. Approaches like GSD, BMAD, and Spec-Kit tr
 
 These skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy.
 
+This is a fork of [mattpocock/skills](https://github.com/mattpocock/skills) that adds an **artifact-driven understanding** layer for data-shaped work (pipelines, parsers, indexers). See [What this fork adds](#what-this-fork-adds) below.
+
 ## Quickstart (30-second setup)
 
 1. Run the skills.sh installer:
@@ -22,6 +24,44 @@ npx skills@latest add HanzheLee/skills
    - Ask you where you want to save any docs we create
 
 4. Bam - you're ready to go.
+
+## What this fork adds
+
+The original repo optimizes for **architecture** — its four pillars (grilling for alignment, a shared `CONTEXT.md` language, red-green-refactor loops, deep-module design) assume the unit of understanding is *code structure*. This fork adds a complementary layer for **data-shaped work**, where the failure mode is different: the agent doesn't understand the *contract of an artifact* (a parsed file, an indexed dataset, a transformed table). When the contract is wrong, code quality is moot — you get a clean implementation of the wrong shape.
+
+### Modifications
+
+- **New skill: [`/artifact-driven-tdd`](./skills/engineering/artifact-driven-tdd/SKILL.md)** — test-first development where the first goal is human understanding of an artifact's input/output contract. For pipelines, parsers, indexers, and schema-shaped systems.
+- **[`/grilling`](./skills/productivity/grilling/SKILL.md) — Decision Card mode** — for artifact/contract-shaped decisions, each question becomes a card: the affected artifact, options A/B/C with concrete output differences, a ≤5-line sample, the recommended default, and the test that would catch a wrong choice. You answer only `A` / `B` / `C` / `defer`.
+- **[`/domain-modeling`](./skills/engineering/domain-modeling/SKILL.md) — artifact contracts** — capture an artifact's contract in `CONTEXT.md` (input sources/formats, output schema, red lines/invariants, primary keys and relationships, eligibility/quarantine rules), alongside but separate from the terminology glossary.
+- **[`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md) — closed-loop mode** — validate one artifact/step's contract at a time before moving on; use Decision Cards for ambiguous choices; defer whole-architecture questions to a later pass.
+- **Three-Piece Delivery** (in `artifact-driven-tdd`) — every data-artifact stage ships **tests + an explanatory notebook + an audit summary**.
+- **Renames (fork housekeeping)** — `setup-matt-pocock-skills` → `setup-skills`; `ask-matt` → `ask-router`. Install target: `HanzheLee/skills`.
+
+### Design philosophy: artifact-driven understanding
+
+Three ideas, layered on top of the original:
+
+1. **Understanding before code.** The first deliverable is a human-readable statement of the artifact's contract — tiny fixtures, readable tables, short JSON. The formal parser/indexer is written *from* that contract, not before it. (The original's "small deliberate steps" applied to data: one small fixture → one understood row → repeat.)
+2. **Decisions grounded in artifacts, not abstractions.** Decision Cards replace open-ended architectural grilling for contract-shaped choices. Every question is pinned to a concrete artifact, shows the concrete output difference per option, and names the test that would catch a wrong choice. Abstract questions ("should this be a class?") are forbidden; every question produces a sample you can eyeball.
+3. **The audit is the control surface.** A stage too complex to hold in your head gets a three-piece delivery — tests, an explanatory notebook, and an audit summary — so a human can govern it without reading the implementation.
+
+This **composes with, not replaces**, the original skills: `grilling` gains Decision Cards, `domain-modeling` gains artifact contracts, `grill-with-docs` gains closed-loop mode, and `tdd` gains a sibling (`artifact-driven-tdd`) for contract-shaped work.
+
+### 中文摘要
+
+本仓库是 [mattpocock/skills](https://github.com/mattpocock/skills) 的 fork，在原有「架构对齐 + 共享语言 + TDD 反馈环 + 深模块设计」之上，新增一层面向**数据型工作**（管道、解析器、索引器、schema）的设计哲学——**以产物为中心的理解（artifact-driven understanding）**。
+
+核心改动：
+- **新增 `/artifact-driven-tdd`**：先让人看懂产物的输入/输出契约，再写实现。测试同时承担「验证」与「产出可读样本（表格/JSON）」两重职责。
+- **`/grilling` 决策卡模式**：把抽象提问换成绑定到具体产物的 A/B/C 选项，每项给出输出样例与「能抓住错误选择的测试」，用户只回答 A/B/C/defer。
+- **`/domain-modeling` 产物契约**：在 `CONTEXT.md` 记录产物的输入源、输出 schema、红线/不变量、主键与关系、准入/隔离规则，与术语表并列但分开。
+- **`/grill-with-docs` 闭环模式**：一次只验证一个产物/步骤的契约，再进入下一步；整体架构问题延后。
+- **三件套交付**：每个产物阶段同时交付「测试 + 说明 notebook + 审计摘要」，审计摘要就是人对复杂阶段的控制面。
+
+设计立场：代码型工作失败在「不懂架构」，数据型工作失败在「不懂产物契约」——契约错了，代码再干净也是错的形状。所以第一目标是让人看懂契约，而非追求代码质量。本层与原技能**组合而非替换**。
+
+命名上：`setup-matt-pocock-skills` → `setup-skills`，`ask-matt` → `ask-router`；仓库已重命名为 `HanzheLee/skills`。
 
 ## Why These Skills Exist
 
