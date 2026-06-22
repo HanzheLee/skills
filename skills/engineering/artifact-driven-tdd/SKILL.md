@@ -38,3 +38,14 @@ When a stage produces a data artifact, deliver three things together — not jus
 3. **Audit summary** (a short markdown doc) — answers: what raw files were read, what artifacts were generated, which rows were excluded or quarantined (and why), and which tests exist to prevent the critical errors.
 
 The audit summary is the human's control surface over a stage they can't hold in their head. If a stage isn't worth an audit summary, it probably isn't worth treating as artifact-driven.
+
+## Research Data Mode
+
+When the artifact supports a research claim (a paper, a report, a thesis chapter), the three pieces above are necessary but not sufficient. Add four research-specific outputs:
+
+1. **Claim impact** — `allowed | forbidden | deferred`. State explicitly whether this artifact may be cited as paper evidence, and if `forbidden`, one line on what it must NOT be cited to support.
+2. **Source policy** — for every source the stage reads, record `allowed_use`, `forbidden_use`, and `paper_evidence_eligible`. A source that is allowed for pipeline plumbing but not for paper claims must be marked as such.
+3. **Forbidden-use checks** — tests that fail loudly if a forbidden source flows into a paper-critical artifact, or if a runtime/debug output is wired into a claim path. These are the regression guards on the claim boundary.
+4. **Notebook cell "What this artifact can and cannot support"** — one cell, plain language, naming the strongest claim the artifact allows and the closest-looking claim it forbids. This cell is what `/notebook-audit` reads to issue its verdict.
+
+These do not replace the audit summary — they extend it. The audit summary still answers what was read, what was produced, and what was excluded; the research outputs add the claim boundary on top.

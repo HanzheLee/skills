@@ -69,6 +69,8 @@ When a step processes data (a parser, a pipeline stage, an indexer), don't just 
 
 A glossary entry names a thing; an artifact contract pins down its shape. Both belong in `CONTEXT.md`, but they are different sections.
 
+However, if artifact contracts exceed **three**, or are research-data-heavy (splits, source policy, paper-evidence eligibility, identity-key policy), route them to `docs/contracts/` or, in a research round, `docs/02_rounds/<round>/01_corpus_contract.md`. Keep `CONTEXT.md` for stable domain terms only — a research effort produces too many volatile contracts to keep them all in the glossary without drowning it.
+
 ### Update CONTEXT.md inline
 
 When a term is resolved, update `CONTEXT.md` right there. Don't batch these up — capture them as they happen. Use the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).

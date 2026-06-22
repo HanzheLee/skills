@@ -5,6 +5,8 @@ description: Review the changes since a fixed point (commit, branch, tag, or mer
 
 Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
+**Scope:** code-diff review only. Research-design critique — claim eligibility, evidence strength, paper-claim wording — lives in the `research/` bucket (`result-claim-audit`, `evidence-map`); do not run this skill for that.
+
 - **Standards** — does the code conform to this repo's documented coding standards?
 - **Spec** — does the code faithfully implement the originating issue / PRD / spec?
 

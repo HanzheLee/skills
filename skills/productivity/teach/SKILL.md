@@ -88,6 +88,24 @@ The user may specify an exact thing they want to learn. If they don't, figure ou
 - Figuring out the right thing to teach them based on their mission
 - Teach the most relevant thing that fits in their zone of proximal development
 
+## Research Understanding Check
+
+When the user is trying to govern a research artifact (a data pipeline, a parsed corpus, a retrieved result) rather than learn a general topic, flip into understanding-check mode. The goal is to confirm the user actually understands the artifact, not to produce a lesson.
+
+1. **Explain the artifact to a novice.** Ask the user to describe, in plain language, what the stage reads, what it produces, and what it excludes. Do not accept jargon in place of understanding.
+2. **Ask the eight control questions:**
+   - What did this stage read?
+   - What did it produce?
+   - What rows were excluded, and why?
+   - What claim is this artifact allowed to support?
+   - What claim is forbidden?
+   - What is the identity key?
+   - What is the split?
+   - Which test catches the canonical error?
+3. **On any wrong or vague answer, do not proceed.** Produce a smaller notebook, a sharper worked example, or a 5-row fixture that surfaces the misunderstanding. Re-run the check until all eight answers are concrete.
+
+This mode composes with `/artifact-driven-tdd` (whose Research Data Mode produces the artifact and notebook being checked) and with `/notebook-audit` (which formalizes the same check as a verdict).
+
 ## Knowledge
 
 Lessons should be designed around a skill the user is going to learn. The knowledge in the lesson should be only what's required to acquire that skill. You teach the knowledge first, then get the user to practice the skills via an interactive feedback loop.
