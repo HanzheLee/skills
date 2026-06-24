@@ -17,6 +17,7 @@ import { addSkillToLocalLock, computeSkillFolderHash, readLocalLock } from './lo
 import type { Skill, AgentType } from './types.ts';
 import { track } from './telemetry.ts';
 import { detectAgent, getAgentType } from './detect-agent.ts';
+import { createSpinner } from './spinner.ts';
 
 const isCancelled = (value: unknown): value is symbol => typeof value === 'symbol';
 
@@ -24,6 +25,8 @@ export interface SyncOptions {
   agent?: string[];
   yes?: boolean;
   force?: boolean;
+  /** Disable the progress spinner (auto when non-TTY/CI/agent). */
+  noSpinner?: boolean;
 }
 
 /**
@@ -163,7 +166,7 @@ export async function runSync(args: string[], options: SyncOptions = {}): Promis
     );
   }
 
-  const spinner = p.spinner();
+  const spinner = createSpinner({ noSpinner: options.noSpinner, isAgent: agentResult.isAgent });
 
   // 1. Discover skills from node_modules
   spinner.start('Scanning node_modules for skills...');
@@ -461,6 +464,8 @@ export function parseSyncOptions(args: string[]): { options: SyncOptions } {
       options.yes = true;
     } else if (arg === '-f' || arg === '--force') {
       options.force = true;
+    } else if (arg === '--no-spinner') {
+      options.noSpinner = true;
     } else if (arg === '-a' || arg === '--agent') {
       options.agent = options.agent || [];
       i++;

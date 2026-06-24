@@ -66,7 +66,7 @@ export function setDetectedAgent(agentName: string | null): void {
   detectedAgentName = agentName;
 }
 
-function isCI(): boolean {
+export function isCI(): boolean {
   return !!(
     process.env.CI ||
     process.env.GITHUB_ACTIONS ||

@@ -5,6 +5,7 @@ import { join } from 'path';
 import { agents, detectInstalledAgents, getEveSubagents } from './agents.ts';
 import { track } from './telemetry.ts';
 import { detectAgent } from './detect-agent.ts';
+import { createSpinner } from './spinner.ts';
 import { removeSkillFromLock, getSkillFromLock } from './skill-lock.ts';
 import type { AgentType } from './types.ts';
 import {
@@ -20,6 +21,8 @@ export interface RemoveOptions {
   agent?: string[];
   yes?: boolean;
   all?: boolean;
+  /** Disable the progress spinner (auto when non-TTY/CI/agent). */
+  noSpinner?: boolean;
 }
 
 export async function removeCommand(skillNames: string[], options: RemoveOptions) {
@@ -37,7 +40,7 @@ export async function removeCommand(skillNames: string[], options: RemoveOptions
   const isGlobal = options.global ?? false;
   const cwd = process.cwd();
 
-  const spinner = p.spinner();
+  const spinner = createSpinner({ noSpinner: options.noSpinner, isAgent: agentResult.isAgent });
 
   spinner.start('Scanning for installed skills...');
   const skillNamesSet = new Set<string>();
@@ -315,6 +318,8 @@ export function parseRemoveOptions(args: string[]): { skills: string[]; options:
       options.yes = true;
     } else if (arg === '--all') {
       options.all = true;
+    } else if (arg === '--no-spinner') {
+      options.noSpinner = true;
     } else if (arg === '-a' || arg === '--agent') {
       options.agent = options.agent || [];
       i++;

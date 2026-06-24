@@ -142,6 +142,7 @@ ${BOLD}Add Options:${RESET}
   --subagent <names>     Install to Eve subagents (use 'root' for the root agent)
   --all                  Shorthand for --skill '*' --agent '*' -y
   --full-depth           Search all subdirectories even when a root SKILL.md exists
+  --no-spinner           Disable progress spinner (auto when non-TTY/CI/agent)
 
 ${BOLD}Use Options:${RESET}
   -s, --skill <skill>    Specify the skill to use
@@ -156,10 +157,12 @@ ${BOLD}Remove Options:${RESET}
   -s, --skill <skills>   Specify skills to remove (use '*' for all skills)
   -y, --yes              Skip confirmation prompts
   --all                  Shorthand for --skill '*' --agent '*' -y
+  --no-spinner           Disable progress spinner (auto when non-TTY/CI/agent)
   
 ${BOLD}Experimental Sync Options:${RESET}
   -a, --agent <agents>   Specify agents to install to (use '*' for all agents)
   -y, --yes              Skip confirmation prompts
+  --no-spinner           Disable progress spinner (auto when non-TTY/CI/agent)
 
 ${BOLD}List Options:${RESET}
   -g, --global           List global skills (default: project)

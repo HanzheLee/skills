@@ -58,6 +58,7 @@ import {
   type PartnerAudit,
 } from './telemetry.ts';
 import { detectAgent, getAgentType } from './detect-agent.ts';
+import { createSpinner } from './spinner.ts';
 import { wellKnownProvider, type WellKnownSkill } from './providers/index.ts';
 import {
   addSkillToLock,
@@ -522,6 +523,8 @@ export interface AddOptions {
   fullDepth?: boolean;
   copy?: boolean;
   dangerouslyAcceptOpenclawRisks?: boolean;
+  /** Disable the progress spinner (auto when non-TTY/CI/agent). */
+  noSpinner?: boolean;
   /**
    * Eve subagent targets. Each value is a subagent name; `root` (or `.`)
    * selects the root agent. Implies installing for Eve.
@@ -1058,7 +1061,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
   let tempDir: string | null = null;
 
   try {
-    const spinner = p.spinner();
+    const spinner = createSpinner({ noSpinner: options.noSpinner, isAgent: agentResult.isAgent });
 
     spinner.start('Parsing source...');
     const parsed = parseSource(source);
@@ -2162,6 +2165,8 @@ export function parseAddOptions(args: string[]): { source: string[]; options: Ad
       i--; // Back up one since the loop will increment
     } else if (arg === '--dangerously-accept-openclaw-risks') {
       options.dangerouslyAcceptOpenclawRisks = true;
+    } else if (arg === '--no-spinner') {
+      options.noSpinner = true;
     } else if (arg && !arg.startsWith('-')) {
       source.push(arg);
     }
