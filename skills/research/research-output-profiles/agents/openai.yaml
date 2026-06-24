@@ -1,0 +1,6 @@
+# Codex metadata for research-output-profiles.
+# Mirrors the Claude Code frontmatter flag `disable-model-invocation: true`:
+# Codex will not auto-trigger this skill from a user prompt; it is reachable
+# only by explicit `$research-output-profiles` invocation.
+policy:
+  allow_implicit_invocation: false
