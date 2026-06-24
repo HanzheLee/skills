@@ -18,11 +18,11 @@ SKILLS_DIR = REPO_ROOT / "skills"
 # Buckets that count as "shipped": they must follow the full registration
 # invariants (README + plugin.json). personal/ in-progress/ deprecated/ are
 # drafts or retired and are excluded from the strict checks.
-SHIPPED_BUCKETS = ("engineering", "productivity", "misc")
+SHIPPED_BUCKETS = ("engineering", "productivity", "misc", "research")
 
-# The research bucket lives under in-progress/ but we guard it strictly anyway,
-# because it carries the Contract block and invocation-axis rules.
-RESEARCH_DIR = SKILLS_DIR / "in-progress" / "research"
+# The research bucket — guarded strictly because it carries the Contract block
+# and invocation-axis rules.
+RESEARCH_DIR = SKILLS_DIR / "research"
 
 PLUGIN_JSON = REPO_ROOT / ".claude-plugin" / "plugin.json"
 

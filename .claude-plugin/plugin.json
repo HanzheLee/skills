@@ -18,6 +18,13 @@
     "./skills/productivity/grilling",
     "./skills/productivity/handoff",
     "./skills/productivity/teach",
-    "./skills/productivity/writing-great-skills"
+    "./skills/productivity/writing-great-skills",
+    "./skills/research/research-decision-map",
+    "./skills/research/research-output-profiles",
+    "./skills/research/data-protocol-audit",
+    "./skills/research/result-claim-audit",
+    "./skills/research/notebook-audit",
+    "./skills/research/evidence-map",
+    "./skills/research/artifact-promotion-audit"
   ]
 }

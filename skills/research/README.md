@@ -2,8 +2,6 @@
 
 Skills for research-shape work the engineering buckets do not cover — literature evidence, data-protocol red lines, claim matrices, notebook comprehension, research-question planning, and the output-profile discipline that keeps several deliverable shapes in one project from contaminating each other. They force the agent back to concrete artifacts and bounded claims whenever it would otherwise drift into abstract architecture questions the user cannot evaluate.
 
-Not shipped yet. These skills live outside `.claude-plugin/plugin.json` and the top-level README until they stabilize.
-
 ## What this bucket solves
 
 1. Make grilling human-readable: open decisions become Decision Cards and tickets a researcher can actually judge.

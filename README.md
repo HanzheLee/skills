@@ -205,6 +205,23 @@ General workflow tools, not code-specific.
 
 - **[grilling](./skills/productivity/grilling/SKILL.md)** — Interview the user relentlessly about a plan or design until every branch of the decision tree is resolved. The reusable loop behind `grill-me` and `grill-with-docs`.
 
+### Research
+
+Skills for research-shape work the engineering buckets do not cover — literature evidence, data-protocol red lines, claim matrices, notebook comprehension, research-question planning, and the output-profile discipline that keeps several deliverable shapes in one project from contaminating each other.
+
+**User-invoked**
+
+- **[research-decision-map](./skills/research/research-decision-map/SKILL.md)** — Plan a multi-session research effort as a decision map of investigation tickets, then drive each to a paper-claim-eligible resolution.
+- **[research-output-profiles](./skills/research/research-output-profiles/SKILL.md)** — Define the output profiles a research project serves (course paper, publishable paper, shared foundation, demo, exploration) and the artifact roots, claim policies, and promotion rules each permits.
+
+**Model-invoked**
+
+- **[data-protocol-audit](./skills/research/data-protocol-audit/SKILL.md)** — Audit research data usage against source policy, identity keys, split/leakage, and paper-evidence eligibility. Use when a data pipeline, corpus, split, or retrieval index might violate the protocol, or an artifact is about to be cited as evidence.
+- **[result-claim-audit](./skills/research/result-claim-audit/SKILL.md)** — Convert results into a claim matrix separating supported, weak, and forbidden claims with paper-safe wording. Use when results exist and you're writing up, or a draft makes claims that need checking against the evidence.
+- **[artifact-promotion-audit](./skills/research/artifact-promotion-audit/SKILL.md)** — Judge whether a data artifact may move from a weaker output profile to a stricter one. Use when a course-paper or runtime artifact is about to be reused as paper evidence.
+- **[evidence-map](./skills/research/evidence-map/SKILL.md)** — Map papers and reports onto an evidence table separating directness, support, and citation role. Use when doing a literature review or deciding what a source actually supports.
+- **[notebook-audit](./skills/research/notebook-audit/SKILL.md)** — Review whether an explanatory notebook lets a human understand and govern a data-processing stage. Use when a pipeline stage ships a notebook as part of Three-Piece Delivery.
+
 ### Misc
 
 Tools I keep around but rarely use.
