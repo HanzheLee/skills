@@ -1,5 +1,0 @@
----
-"HanzheLee-skills": patch
----
-
-Add research-flavored modes to four shipped skills so they compose with the new in-progress `research/` bucket (which is not shipped and therefore outside this changeset). **`artifact-driven-tdd`** gains a `## Research Data Mode` section that adds claim impact, source policy (`allowed_use` / `forbidden_use` / `paper_evidence_eligible`), forbidden-use checks, and a "What this artifact can and cannot support" notebook cell on top of Three-Piece Delivery. **`grill-with-docs`** closed-loop mode gains a Stop rule: if the user cannot explain the artifact after seeing the notebook, the loop re-runs on the same step rather than advancing. **`domain-modeling`** now routes artifact contracts that exceed three or are research-data-heavy to `docs/contracts/` or `docs/02_rounds/<round>/`, keeping `CONTEXT.md` for stable domain terms only; mirrored in `CONTEXT-FORMAT.md`. **`teach`** gains a `## Research Understanding Check` mode with eight control questions that confirm the user actually understands a research artifact, composing with `/artifact-driven-tdd` and `/notebook-audit`.
