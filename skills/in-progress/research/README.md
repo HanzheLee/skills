@@ -1,20 +1,50 @@
 # Research
 
-Skills for research-shape work that the engineering buckets do not cover — literature evidence, data-protocol red lines, claim matrices, notebook comprehension, and research-question planning. They exist to force the agent back to concrete artifacts and bounded claims whenever it would otherwise drift into abstract architecture questions the user cannot evaluate.
+Skills for research-shape work the engineering buckets do not cover — literature evidence, data-protocol red lines, claim matrices, notebook comprehension, research-question planning, and the output-profile discipline that keeps several deliverable shapes in one project from contaminating each other. They force the agent back to concrete artifacts and bounded claims whenever it would otherwise drift into abstract architecture questions the user cannot evaluate.
 
 Not shipped yet. These skills live outside `.claude-plugin/plugin.json` and the top-level README until they stabilize.
 
-## User-invoked
+## What this bucket solves
 
-Reachable only when you type them (`disable-model-invocation: true`).
+1. Make grilling human-readable: open decisions become Decision Cards and tickets a researcher can actually judge.
+2. Keep multiple output profiles — course paper, publishable paper, shared foundation, demo, exploration — from contaminating each other.
+3. Turn data, literature, results, and notebooks into auditable research artifacts with explicit claim boundaries.
 
-- **[research-decision-map](./research-decision-map/SKILL.md)** — Plan a multi-session research effort as a decision map of investigation tickets, then drive each to a paper-claim-eligible resolution.
+## Start here
 
-## Model-invoked
+Pick the row that matches your situation. The `Entry` column says whether a human types the name (`user`) or the model reaches for it automatically (`model`).
 
-Model- or user-reachable (rich trigger phrasing so the model can reach for them).
+| If you... | Use | Entry |
+|---|---|---|
+| are unsure how many deliverable shapes the project serves | `/research-output-profiles` | user |
+| know the target but not the next step | `/research-decision-map` | user |
+| fear a data artifact or experiment design may cross a red line before you build on it | `/data-protocol-audit` | model |
+| have results and do not know what you can claim | `/result-claim-audit` | model |
+| want to reuse a course/demo result in the formal write-up | `/artifact-promotion-audit` | model |
+| have literature and do not know what it supports | `/evidence-map` | model |
+| have a notebook and wonder whether a human can actually understand it | `/notebook-audit` | model |
 
-- **[data-protocol-audit](./data-protocol-audit/SKILL.md)** — Audit source policy, identity keys, split/leakage, and paper-evidence eligibility before a data artifact is cited.
-- **[result-claim-audit](./result-claim-audit/SKILL.md)** — Convert experimental results into a claim matrix separating supported, weak, and forbidden claims, with paper-safe wording.
-- **[notebook-audit](./notebook-audit/SKILL.md)** — Check whether an explanatory notebook lets a human understand and govern a data-processing stage.
-- **[evidence-map](./evidence-map/SKILL.md)** — Map papers and reports onto a directness-rated evidence table with citation roles.
+`data-protocol-audit` is a background red-line gate: it is usually invoked by `/artifact-driven-tdd`, `/result-claim-audit`, and `/artifact-promotion-audit`, not run as a primary planning entry. You can still call it directly when a source/split/key question is the whole point.
+
+## Do not add more skills unless
+
+- the new task cannot be expressed as a decision-map ticket type, **and**
+- it cannot be a mode of an existing audit, **and**
+- the user would otherwise face more, not less, complexity.
+
+When in doubt, widen an existing skill or add a field — a new skill is the last resort.
+
+## Skill index
+
+**User-invoked** (reachable only when typed; `disable-model-invocation: true`):
+
+- [research-decision-map](./research-decision-map/SKILL.md)
+- [research-output-profiles](./research-output-profiles/SKILL.md)
+
+**Model-invoked** (model- or user-reachable):
+
+- [data-protocol-audit](./data-protocol-audit/SKILL.md)
+- [result-claim-audit](./result-claim-audit/SKILL.md)
+- [notebook-audit](./notebook-audit/SKILL.md)
+- [evidence-map](./evidence-map/SKILL.md)
+- [artifact-promotion-audit](./artifact-promotion-audit/SKILL.md)

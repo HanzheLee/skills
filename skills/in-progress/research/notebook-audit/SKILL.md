@@ -38,6 +38,14 @@ After reading the notebook — without opening the implementation — the user s
 
 If the user cannot answer all five, the notebook fails. Capture which question broke.
 
+## Blocking rule
+
+If the notebook fails the Human comprehension test — any of the five questions unanswerable — the stage is **not complete**. Do not proceed to the next data-processing or experiment stage, and do not write a claim against this artifact until the notebook passes. A `fail` or `revise` verdict blocks downstream work; it is not a footnote to carry forward.
+
+## Profile rule
+
+The notebook must show, for its artifact: `active_profile`, `producer_profile`, the intended consumer profiles, and `claim_support_level` — copied verbatim from the task's Active Profile Block and the artifact registry row. A notebook that omits which profile the artifact serves cannot be audited for the right claim discipline.
+
 ## Output
 
 ### Verdict

@@ -43,6 +43,27 @@ Type: Literature | Data audit | Method design | Experiment | Analysis | Writing 
 allowed | forbidden | deferred
 <if forbidden: one line on what this ticket must NOT be cited to support>
 
+### Profile
+
+<output-profile-name> | unspecified
+<the output profile this ticket's results will serve; a resolver session's Active Profile Block should match it — see `/research-output-profiles`>
+
+### Target claims
+
+<Claim IDs from the claim matrix this ticket feeds, or `none`>
+
+### Profile source
+
+<path to the PROFILES.md defining this profile, or `unspecified`>
+
+### Promotion risk
+
+none | audit_required | forbidden
+
+### Human understanding gate
+
+required | not_required
+
 ### Status
 
 open | in-progress | resolved | blocked
@@ -107,6 +128,10 @@ Each ticket type maps to a resolver skill:
 | Review | `/notebook-audit`, or a human pass on draft prose |
 | Writing | draft, using paper-safe wording from the claim matrix |
 | Learning | `/teach` Research Understanding Check |
+
+A ticket's **Profile** field names the output profile its results will serve. When a resolver session picks the ticket up, its Active Profile Block (see `/research-output-profiles`) should declare the same profile. A mismatch — the ticket is labelled `course_paper` but the session declares `publishable_paper` — is a stop-and-ask condition: either the ticket's Profile is wrong, or the session is about to over-claim. If the project has no Profiles config, leave the field `unspecified` and resolve the ticket under the project's existing claim discipline.
+
+Tickets also carry four linking fields — **Target claims**, **Profile source**, **Promotion risk**, and **Human understanding gate** — that keep the map wired to the claim matrix, the registry, and the understanding gate. The rules that govern them (every Experiment/Analysis/Writing ticket names Target claims; a named profile needs a Profile source; artifact-reuse tickets update the registry; a claim-status change updates the matrix) are in [DECISION-MAP-FORMAT.md](./DECISION-MAP-FORMAT.md).
 
 The closed loop this bucket exists to enforce:
 

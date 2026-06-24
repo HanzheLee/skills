@@ -9,6 +9,11 @@ The data protocol audit runs **before** a data artifact is cited as paper eviden
 
 ## When to run
 
+The audit runs in two gates, and may be invoked for either:
+
+- **Data artifact gate** — run before a parsed corpus, retrieval index, embedding table, or dataset artifact becomes citable. Checks source policy, identity protocol, split/leakage, and paper-evidence eligibility. This is the default; the process steps below assume it.
+- **Experiment protocol gate** — run before an experiment design is implemented, to check whether the proposed source/split/key/metric protocol can support the target claim (baseline sufficiency, ablation presence, reproducibility hooks). It reads the same red lines but against a planned protocol, not a produced artifact.
+
 - The user asks whether a pipeline, parser, corpus, split, or retrieval index "is allowed" or "violates the protocol".
 - A data artifact is about to be cited as paper evidence in a write-up.
 - A pipeline change touches sources, the train/test split, or any identity key.
@@ -68,6 +73,14 @@ A bullet list of test names that should exist to stop each blocker from regressi
 - `test_split_keyed_by_physical_sample_identity`
 - `test_no_sample_crosses_train_test_boundary`
 - `test_cited_artifact_has_paper_evidence_eligible_source`
+
+### Claim impact
+
+The verdict's effect on the claims that depend on this artifact, so the audit connects to the claim matrix rather than stopping at the artifact:
+
+- **Active profile** — copied from the task's Active Profile Block.
+- **Target claim IDs** — the claims this artifact's verdict affects (from the claim matrix).
+- **Claim impact** — `allowed` / `forbidden` / `deferred`, one line on the boundary this verdict draws. Example: "C-001 allowed under `course_paper` if the artifact stays preliminary; C-002 blocked under `publishable_paper` until the scaffold split and stronger baselines exist."
 
 ## Composition
 

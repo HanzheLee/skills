@@ -22,6 +22,9 @@ This audit sits between "results exist" and "claims get written." Its job is to 
 - **Experiment spec** — what was run, on what split, against what baseline.
 - **Existing claim matrix** — if one already lives in the repo, read it first and amend rather than rewrite.
 - **Data-protocol verdict** — from `/data-protocol-audit`; a blocked protocol blocks every claim downstream.
+- **Active Profile Block** — the task's declared profile, source path, and target claim IDs. A claim is audited against its profile's claim discipline; the same result may be `supported` under one profile and `forbidden` under another, so the `Profile` column is graded per row.
+- **Artifact registry** — the row for each backing artifact, for its Source partition, Claim support level, and eligibility columns.
+- **Promotion audit verdict** — from `/artifact-promotion-audit`, if the backing artifact crosses profiles. A `do_not_promote` verdict forbids any claim that depends on the promotion.
 
 ## Process
 
@@ -62,6 +65,14 @@ For each weak claim: the concrete test that, if run and passed, would upgrade it
 ### Paper-safe wording
 
 For each forbidden (and optionally weak) claim: the one-line replacement the write-up may use.
+
+### Registry updates
+
+For each claim whose backing artifact's status changed: the artifact_registry row to add or update (Claim support level, Last audit, Requires promotion audit) and the Claim IDs affected. The audit's result does not stay in the chat — it lands in the registry so other skills read it.
+
+### Decision-map updates
+
+For each `weak` or `forbidden` claim: the ticket to add or re-open — an Experiment ticket for the missing test, or a `/artifact-promotion-audit` ticket for a promotion-blocked claim — with its Target claims and Profile filled.
 
 ## Anti-pattern
 

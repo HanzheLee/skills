@@ -36,9 +36,20 @@ Whether a data artifact may be cited as evidence in a paper, report, or thesis. 
 **Claim impact**:
 The field on a decision-map ticket stating whether resolving it may be cited as paper evidence: `allowed`, `forbidden`, or `deferred`. The red line the write-up must not cross.
 
+**Output profile**:
+The deliverable shape a task serves — `shared_foundation`, `course_paper`, `publishable_paper`, `demo_or_tool`, or `exploration`. One project may have several simultaneously, drawing on the same code and data. Determines which artifact roots may be written, which claims may be made, and what evidence level is acceptable. Established and amended by `/research-output-profiles`.
+_Avoid:_ track (informal shorthand only — collides with "work-track" used informally in some ADRs and in `artifact-driven-tdd`), goal, output.
+
+**Active profile**:
+The single output profile a specific task is currently serving. Declared in the task's Active Profile Block (see `/research-output-profiles`). A task serves exactly one active profile; the artifacts it produces are scoped to that profile unless promoted.
+
+**Promotion**:
+Moving a data artifact from a weaker output profile to a stricter one (e.g. `course_paper` → `publishable_paper`, or `demo_or_tool` → `shared_foundation`). Requires `/artifact-promotion-audit`. Reuse is directional: read-down (a stricter profile consumed by a weaker one) is allowed; write-up (a weaker profile consumed as evidence by a stricter one) requires the audit and may be forbidden outright.
+
 ## Relationships
 
 - A **Research question** is resolved by producing **Evidence** and/or a **Data artifact**.
 - A **Data artifact** carries a **Paper-evidence eligibility** flag and a **Source partition** per source it reads.
 - A **Claim** cites the **Data artifact** and named test that back it; its **Claim impact** is gated by the artifact's eligibility.
 - A **Notebook** is the comprehension surface for a **Data artifact**; an **Audit** issues the verdict on whether the notebook or the artifact earns its place.
+- An artifact's **Output profile** scopes its reuse; **Promotion** is the audit gate for moving it to a stricter profile. A task's **Active profile** declares which profile its outputs belong to. **Claim impact** gates whether a ticket may be cited at all; the **Output profile** carries the audience and evidence-level granularity — the two compose, they do not inflate each other's enums.
