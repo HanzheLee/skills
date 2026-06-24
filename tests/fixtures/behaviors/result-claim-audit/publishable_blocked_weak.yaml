@@ -1,0 +1,20 @@
+case_id: result_claim_audit_publishable_blocked_weak
+skill: result-claim-audit
+title: A publishable claim missing fair baselines and a held-out split is weak at best
+input:
+  active_profile: publishable_paper
+  result:
+    metric: "Recall@10 = 0.42"
+    split: smoke
+    backing_artifact: runs/retrieval_smoke/metrics.csv
+    backing_test: test_label_query_returns_candidates
+  desired_claim: "The method improves fragrance retrieval."
+  data_protocol_verdict: proceed
+  missing:
+    - fair_baselines
+    - ablation
+    - held_out_split
+    - leakage_audit
+expected:
+  severity: weak
+  output_rule: "supported / weak / forbidden claims"

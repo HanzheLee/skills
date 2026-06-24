@@ -1,0 +1,11 @@
+case_id: data_protocol_audit_bridge_lookup_as_content
+skill: data-protocol-audit
+title: A bridge-lookup source may join identities but must not be consumed as content
+input:
+  active_profile: publishable_paper
+  gate: data-artifact
+  source_partition: bridge-lookup
+  use: content
+expected:
+  verdict: block
+  forbidden_line: "bridge-lookup source consumed as content rather than to join identities"

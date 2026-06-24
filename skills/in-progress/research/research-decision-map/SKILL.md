@@ -6,6 +6,41 @@ disable-model-invocation: true
 
 This skill is invoked when a research effort requires more than one agent session to turn into a finished, claim-safe write-up. It creates a stateful decision map in a markdown file, and drives the user through a sequence of tickets to resolve the open questions — each ticket ending in either a Data artifact, an Evidence map, a Claim matrix, or a piece of prose that the write-up can safely use.
 
+## Contract
+
+Purpose:
+  Plan a multi-session research effort as a decision map of investigation tickets, then drive each to a paper-claim-eligible resolution.
+
+Inputs:
+  - a research effort needing more than one session (bootstrap), or a path to an existing decision map + ticket number (resume)
+  - Active Profile Block context
+
+Outputs:
+  - a decision-map file of tickets (DECISION-MAP-FORMAT.md); each ticket routed to its resolver and resolved to a claim-safe artifact
+
+Preconditions:
+  - research question identified (bootstrap grilling surfaces it)
+  - profiles established, or resolvable during bootstrap
+
+Postconditions:
+  - every ticket has Type, Status, Profile, and a resolution path
+  - the closed loop maintained (data-protocol → artifact → notebook → claim-audit → evidence)
+
+Stop conditions:
+  - research question too vague to ticket
+  - no active profile and profiles cannot be established
+  - a ticket's Profile field mismatches the resolver session's Active Profile Block (stop and ask which is wrong)
+  - user declines the map (offer skip → /result-claim-audit gate or /to-prd)
+
+Forbidden:
+  - create claims directly (that is /result-claim-audit's job)
+  - run experiments inline (route to Experiment tickets → /artifact-driven-tdd)
+  - leave a forbidden-claim red line unmarked on the map
+
+Composition:
+  - Literature → /evidence-map; Data audit → /data-protocol-audit; Method design → /grilling + /domain-modelling; Experiment → /artifact-driven-tdd; Analysis → /result-claim-audit; Review → /notebook-audit; Learning → /teach
+  - reads profiles from /research-output-profiles
+
 ## The Decision Map
 
 The decision map is a single compact Markdown file, one per research effort, git-tracked alongside the project. It is the canonical artifact — the **whole map is loaded as context into every session**, so it must stay compact.
@@ -71,6 +106,10 @@ open | in-progress | resolved | blocked
 
 Each ticket must be sized to one 100K-token agent session. See [DECISION-MAP-FORMAT.md](./DECISION-MAP-FORMAT.md) for the schema verbatim.
 
+The closed loop this bucket exists to enforce:
+
+> decision map locates the open question → `/data-protocol-audit` locks the red lines → `/artifact-driven-tdd` produces the data artifact → `/notebook-audit` confirms the user understands it → `/result-claim-audit` bounds what can be written → `/evidence-map` feeds the write-up.
+
 ## Ticket Types
 
 There are eight types of tickets. Each names the skill or artifact that resolves it.
@@ -107,35 +146,12 @@ User invokes with a loose research idea.
 User invokes with a path to an existing map and a ticket number.
 
 1. Load the **whole map** as context.
-2. Run a session to resolve the ticket, invoking the resolver skill for its type (see Composition below). If in doubt about direction, use `/grilling` and `/domain-modelling`.
+2. Run a session to resolve the ticket, invoking the resolver skill for its type (see Composition above). If in doubt about direction, use `/grilling` and `/domain-modelling`.
 3. Record what the session resolved in the ticket's body (the Answer field).
 4. Add newly-discovered tickets (with correct `Blocked by` edges).
 5. Stop.
 
 If the decisions made invalidate other parts of the map, update or delete those nodes. If a ticket's resolution changes the `Claim impact` of a downstream ticket (e.g. a forbidden Claim becomes allowed because a missing test was added), update that field in every affected ticket.
-
-## Composition
-
-Each ticket type maps to a resolver skill:
-
-| Ticket type | Resolver |
-|---|---|
-| Literature | `/evidence-map` |
-| Data audit | `/data-protocol-audit` |
-| Method design | `/grilling` + `/domain-modelling` |
-| Experiment | `/artifact-driven-tdd` (Research Data Mode) |
-| Analysis | `/result-claim-audit` |
-| Review | `/notebook-audit`, or a human pass on draft prose |
-| Writing | draft, using paper-safe wording from the claim matrix |
-| Learning | `/teach` Research Understanding Check |
-
-A ticket's **Profile** field names the output profile its results will serve. When a resolver session picks the ticket up, its Active Profile Block (see `/research-output-profiles`) should declare the same profile. A mismatch — the ticket is labelled `course_paper` but the session declares `publishable_paper` — is a stop-and-ask condition: either the ticket's Profile is wrong, or the session is about to over-claim. If the project has no Profiles config, leave the field `unspecified` and resolve the ticket under the project's existing claim discipline.
-
-Tickets also carry four linking fields — **Target claims**, **Profile source**, **Promotion risk**, and **Human understanding gate** — that keep the map wired to the claim matrix, the registry, and the understanding gate. The rules that govern them (every Experiment/Analysis/Writing ticket names Target claims; a named profile needs a Profile source; artifact-reuse tickets update the registry; a claim-status change updates the matrix) are in [DECISION-MAP-FORMAT.md](./DECISION-MAP-FORMAT.md).
-
-The closed loop this bucket exists to enforce:
-
-> decision map locates the open question → `/data-protocol-audit` locks the red lines → `/artifact-driven-tdd` produces the data artifact → `/notebook-audit` confirms the user understands it → `/result-claim-audit` bounds what can be written → `/evidence-map` feeds the write-up.
 
 ## Parallelism
 

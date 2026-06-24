@@ -10,6 +10,40 @@ This skill is invoked when a research project has more than one deliverable shap
 
 The contract this skill produces has three parts: a **Profiles config** (what each output profile is allowed to do), an **artifact registry** (which profile each artifact belongs to), and an **Active Profile Block** format (what every task declares at its head to say which profile it is serving). Promotion between profiles is gated by `/artifact-promotion-audit`.
 
+## Contract
+
+Purpose:
+  Define the output profiles a research project serves, their claim policies, artifact roots, and promotion rules.
+
+Inputs:
+  - research project intent (bootstrap), or existing PROFILES.md + artifact registry (amend)
+
+Outputs:
+  - PROFILES.md, artifact_registry.md, PROMOTION-RULES.md
+  - the Active Profile Block format every task emits (PROFILES-FORMAT.md, ACTIVE-PROFILE-BLOCK.md)
+
+Preconditions:
+  - a research project exists (more than one deliverable shape on shared code/data)
+  - (amend) an existing Profiles config to edit
+
+Postconditions:
+  - every profile has Purpose, Audience, Claim discipline, roots, Forbidden claims, Promotion policy
+  - artifact registry seeded
+
+Stop conditions:
+  - user has not decided which profiles matter
+  - conflicting profile definitions cannot be reconciled
+
+Forbidden:
+  - serve two profiles in one task (split it into two tasks)
+  - let a task touch a profile's forbidden output roots
+
+Composition:
+  - profiles it defines are read by /research-decision-map tickets (Profile field)
+  - invokes /grilling during bootstrap; invokes /artifact-promotion-audit when a profile change alters citation eligibility
+  - read by /data-protocol-audit (Source partition, eligibility), /result-claim-audit (registry), /research-decision-map (ticket Profile field)
+  - closed loop: profiles defined → every task declares its Active Profile Block → /data-protocol-audit gates eligibility → /artifact-promotion-audit gates promotion → /result-claim-audit bounds what each profile may write
+
 ## Reference docs
 
 - [PROFILES-FORMAT.md](PROFILES-FORMAT.md) — verbatim schema for `docs/research_profiles/PROFILES.md`.
@@ -74,16 +108,3 @@ User invokes with a profile to add, revise, or retire.
 2. Make the named change. If a profile is retired, mark every artifact in the registry that claimed it as `producer` or `consumer` — do not silently drop the row.
 3. If the change alters what an existing artifact may be cited for, re-run `/artifact-promotion-audit` on it before closing.
 4. Stop.
-
-## Composition
-
-This skill establishes the contract. It does not enforce it on individual artifacts — that is the job of the audits:
-
-- `/data-protocol-audit` reads **Source partition** and **Paper-evidence eligibility** (terms this skill reuses, not redefines) when checking a pipeline.
-- `/result-claim-audit` reads the registry when deciding whether a backing artifact may support a claim in a given profile.
-- `/artifact-promotion-audit` is the gate for any write-up reuse the matrix marks as requiring an audit.
-- `/research-decision-map` tickets carry a `Profile` field naming the output profile they serve; a resolver session's Active Profile Block should match it.
-
-The closed loop this skill slots into:
-
-> `/research-output-profiles` defines the profiles → every task declares its Active Profile Block → `/data-protocol-audit` gates each artifact's eligibility → `/artifact-promotion-audit` gates any cross-profile promotion → `/result-claim-audit` bounds what each profile may write.

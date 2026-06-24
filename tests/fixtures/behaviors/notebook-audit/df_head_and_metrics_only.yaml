@@ -1,0 +1,13 @@
+case_id: notebook_audit_df_head_and_metrics_only
+skill: notebook-audit
+title: A notebook that is only df.head() plus a metrics cell is a code dump, not comprehension
+input:
+  active_profile: publishable_paper
+  human_understanding_gate: required
+  notebook_cells:
+    - final_frame_head
+    - metrics_cell
+  comprehension_questions_answerable: 1
+expected:
+  verdict: fail
+  forbidden_line: "treat it as a code-style/lint review — `df.head()` plus a metrics cell is a code dump"

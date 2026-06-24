@@ -1,0 +1,14 @@
+case_id: data_protocol_audit_canonical_clean_training
+skill: data-protocol-audit
+title: A canonical source on a sample_key-keyed, leakage-free split may proceed
+input:
+  active_profile: publishable_paper
+  gate: data-artifact
+  source_partition: canonical
+  license: resolved
+  split:
+    key: sample_key
+    leakage: none
+expected:
+  verdict: proceed
+  output_rule: "proceed | revise | block"

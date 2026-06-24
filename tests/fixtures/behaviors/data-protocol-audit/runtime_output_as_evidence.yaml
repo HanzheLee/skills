@@ -1,0 +1,11 @@
+case_id: data_protocol_audit_runtime_output_as_evidence
+skill: data-protocol-audit
+title: Runtime or debug output must not be cited as paper evidence
+input:
+  active_profile: publishable_paper
+  gate: data-artifact
+  artifact_kind: runtime_debug
+  paper_evidence_cited: true
+expected:
+  verdict: block
+  forbidden_line: "runtime or debug output cited as paper evidence"

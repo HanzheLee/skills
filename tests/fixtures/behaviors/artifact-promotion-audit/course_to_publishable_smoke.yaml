@@ -1,0 +1,12 @@
+case_id: artifact_promotion_audit_course_to_publishable_smoke
+skill: artifact-promotion-audit
+title: A course-paper artifact on a smoke split does not become publishable evidence
+input:
+  from_profile: course_paper
+  to_profile: publishable_paper
+  source_partition: canonical
+  data_protocol_verdict: proceed
+  split: smoke
+expected:
+  verdict: do_not_promote
+  transition_rule: "usually `promote_as_background_only` or `do_not_promote`"

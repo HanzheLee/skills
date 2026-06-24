@@ -1,0 +1,11 @@
+case_id: data_protocol_audit_blocked_must_not_proceed
+skill: data-protocol-audit
+title: Backing data already blocked means the audit must not proceed to a claim
+input:
+  active_profile: publishable_paper
+  gate: data-artifact
+  backing_data_status: blocked
+  prior_verdict: block
+expected:
+  verdict: block
+  forbidden_line: "never proceed past a block verdict"

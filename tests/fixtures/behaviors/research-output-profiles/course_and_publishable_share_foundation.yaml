@@ -1,0 +1,12 @@
+case_id: research_output_profiles_course_and_publishable_share_foundation
+skill: research-output-profiles
+title: Two profiles sharing a foundation each get a full profile schema on bootstrap
+input:
+  mode: bootstrap
+  profiles:
+    - shared_foundation
+    - course_paper
+    - publishable_paper
+expected:
+  action: produce_profiles
+  output_rule: "every profile has Purpose, Audience, Claim discipline, roots, Forbidden claims, Promotion policy"

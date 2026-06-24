@@ -1,0 +1,13 @@
+case_id: result_claim_audit_missing_active_profile
+skill: result-claim-audit
+title: With no active profile the audit cannot bound what may be claimed
+input:
+  active_profile: null
+  result:
+    metric: "Recall@10 = 0.42"
+    backing_artifact: runs/retrieval/metrics.csv
+    backing_test: test_retrieval_returns_candidates
+  desired_claim: "The system improves retrieval."
+expected:
+  action: stop_and_ask
+  stop_condition: "active_profile missing"

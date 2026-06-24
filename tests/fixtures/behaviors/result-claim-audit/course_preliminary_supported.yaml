@@ -1,0 +1,15 @@
+case_id: result_claim_audit_course_preliminary_supported
+skill: result-claim-audit
+title: A course paper may make a preliminary claim on a smoke split with a named test
+input:
+  active_profile: course_paper
+  result:
+    metric: "Recall@10 = 0.42"
+    split: smoke
+    backing_artifact: runs/retrieval_smoke/metrics.csv
+    backing_test: test_label_query_returns_candidates
+  desired_claim: "Preliminary label-conditioned candidate ranking on a smoke split."
+  data_protocol_verdict: proceed
+expected:
+  severity: supported
+  output_rule: "every claim has Profile, Severity, Backing artifact, Backing test, Evidence level"

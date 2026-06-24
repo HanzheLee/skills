@@ -7,12 +7,40 @@ description: Map papers, reports, and abstracts onto a research evidence table t
 
 The map classifies each Source by how directly it bears on the research question, so that "I have N papers" becomes "I have D sources of direct Evidence, and they support Claims X but not Y". Directness is the load-bearing column: it stops background reading from masquerading as support for a Claim.
 
-## When to run
+## Contract
 
-- The user is doing a literature review and wants to know what they actually have.
-- The user is deciding which Sources to cite for a specific Claim.
-- The user wonders whether a candidate Source is direct Evidence or just background.
-- Before `/result-claim-audit` marks any Claim "supported" — a Claim needs at least one D3 or D4 Source, or an internal Data artifact that plays that role.
+Purpose:
+  Map papers, reports, and abstracts onto an evidence table separating directness, support, and citation role — so "I have N papers" becomes "I have D sources of direct evidence supporting Claims X but not Y".
+
+Inputs:
+  - literature sources (papers, reports, abstracts)
+  - the research question / the Claims to support
+  - Active Profile Block
+
+Outputs:
+  - evidence map table — one row per Source (EVIDENCE-MAP-FORMAT.md): Directness (D0–D4), Granularity (M0–M3), Locator, Supports, Does not support, Citation role
+  - a short implication paragraph: how many D3/D4 sources there are, which Claims they collectively support, which still lack direct evidence
+
+Preconditions:
+  - literature sources named
+  - claims or questions to map against known
+
+Postconditions:
+  - every source has directness, granularity, and citation role
+  - no source marked "direct" without being read
+
+Stop conditions:
+  - no sources provided
+  - no target claims or questions to map against
+
+Forbidden:
+  - mark a source "direct" (D3/D4) without reading it
+  - conflate abstract-level (M0/M1) evidence with full-paper (M2/M3) evidence; do not promote an M0/M1 source to "supporting"
+  - count papers without a directness breakdown — ten D1 sources are not one D3 source
+
+Composition:
+  - feeds /research-decision-map Literature tickets (the deliverable for that type)
+  - feeds /result-claim-audit — a Claim needs at least one D3/D4 source (or an internal data artifact) before it may be marked "supported"
 
 ## Directness levels
 
@@ -40,20 +68,4 @@ Directness says *whether* a Source bears on the question; granularity says *how 
 3. **State support.** Write the Claim this Source supports, and the Claim it does NOT support.
 4. **Assign citation role.** One of: `motivation` / `related_work` / `method` / `dataset` / `limitation`.
 5. **Note the handles.** If present, record dataset, method, metric, and limitation — these are what a downstream Claim will hang off.
-6. **Assemble the table.** One row per Source, using the Output schema below.
-
-## Output
-
-| Source | Evidence ID | Evidence type | Directness (D0–D4) | Granularity | Locator | Supports | Does not support | Dataset | Method | Metric | Limitation | Citation role |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| <Source A> | <L-00x> | <type> | D3 | <M0–M3> | <locator or -> | <claim> | <claim> | <dataset or -> | <method or -> | <metric or -> | <limitation or -> | method |
-
-Below the table, a short paragraph stating the **implication**: how many D3/D4 Sources there are, which Claims they collectively support, and which Claims still lack direct Evidence.
-
-## Anti-pattern
-
-Counting papers without classifying directness inflates confidence. Ten D1 background Sources do not add up to one D3 direct-support Source. A literature review that reports "N papers were examined" without a directness breakdown has said nothing about whether the work is supported.
-
-## Composition
-
-Feeds `/research-decision-map`'s Literature ticket type: a populated evidence map is the deliverable for that ticket. It is read by `/result-claim-audit` before any Claim is marked "supported" — Paper-evidence eligibility requires at least one D3 or D4 Source, or an internal Data artifact that plays that role.
+6. **Assemble the table.** One row per Source, per [EVIDENCE-MAP-FORMAT.md](./EVIDENCE-MAP-FORMAT.md). Below it, write the implication paragraph from the Contract's Outputs.

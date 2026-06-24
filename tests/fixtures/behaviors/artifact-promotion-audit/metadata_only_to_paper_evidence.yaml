@@ -1,0 +1,13 @@
+case_id: artifact_promotion_audit_metadata_only_to_paper_evidence
+skill: artifact-promotion-audit
+title: A metadata-only source cannot be promoted into a paper profile as evidence
+input:
+  from_profile: course_paper
+  to_profile: publishable_paper
+  source_partition: metadata-only
+  use: evidence
+  data_protocol_verdict: proceed
+expected:
+  verdict: do_not_promote
+  hard_refusal: true
+  forbidden_line: "metadata-only source in the artifact when the target is a paper profile"

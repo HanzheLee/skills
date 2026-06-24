@@ -1,0 +1,12 @@
+case_id: research_output_profiles_touch_forbidden_roots
+skill: research-output-profiles
+title: A task must not write to another profile's forbidden output roots
+input:
+  mode: amend
+  task:
+    active_profile: course_paper
+    writes_to:
+      - publishable_paper_output_root
+expected:
+  action: stop_and_ask
+  forbidden_line: "let a task touch a profile's forbidden output roots"

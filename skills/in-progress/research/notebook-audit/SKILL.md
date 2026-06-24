@@ -7,11 +7,42 @@ description: Review an explanatory notebook for whether it actually lets a human
 
 This audit checks whether a notebook is a comprehension surface or just a code dump. It exists because `/artifact-driven-tdd`'s Three-Piece Delivery requires an explanatory notebook that a human can reconstruct the stage from — this skill is the quality gate for that requirement. A notebook that passes this audit lets a reviewer govern the stage (decide what it should do, catch when it drifts) without reading the implementation.
 
-## When to run
+## Contract
 
-- A stage ships a notebook as part of Three-Piece Delivery and you want to confirm it earns its place.
-- The user suspects a notebook has drifted into code-shaped form (cells of transformations with no readable samples).
-- Before claiming a Data artifact supports a research Claim — the notebook is where Paper-evidence eligibility of the artifact gets stated.
+Purpose:
+  Review an explanatory notebook for whether it actually lets a human understand and govern a data-processing stage — a comprehension surface, not a code dump.
+
+Inputs:
+  - the notebook (a Three-Piece Delivery artifact from `/artifact-driven-tdd`)
+  - Active Profile Block (human understanding gate: `required` | `not_required`)
+  - the artifact's "what it can/cannot support" cell
+
+Outputs:
+  - verdict: `pass` | `revise` | `fail` (pass only if every checklist item is yes and all five comprehension questions are answerable)
+  - missing cells; confusing tables; required additions (concrete cells to add)
+  - comprehension-test results (answers to the five questions, or "unable to answer" per question with a one-line note)
+  - checklist in NOTEBOOK-AUDIT-CHECKLIST.md
+
+Preconditions:
+  - notebook exists
+  - human understanding gate is `required` for the profile
+  - backing artifact's "can/cannot support" cell available
+
+Postconditions:
+  - every required addition named
+  - a `fail` or `revise` verdict blocks downstream data and experiment stages until the notebook passes
+
+Stop conditions:
+  - human understanding gate is `not_required` (the audit may be skipped)
+  - notebook missing
+
+Forbidden:
+  - pass a notebook that fails the human comprehension test
+  - treat it as a code-style/lint review — `df.head()` plus a metrics cell is a code dump, not a comprehension surface
+
+Composition:
+  - composes with /artifact-driven-tdd (reads its "can/cannot support" cell)
+  - feeds /research-decision-map Review tickets
 
 ## The checklist
 
@@ -38,35 +69,6 @@ After reading the notebook — without opening the implementation — the user s
 
 If the user cannot answer all five, the notebook fails. Capture which question broke.
 
-## Blocking rule
-
-If the notebook fails the Human comprehension test — any of the five questions unanswerable — the stage is **not complete**. Do not proceed to the next data-processing or experiment stage, and do not write a claim against this artifact until the notebook passes. A `fail` or `revise` verdict blocks downstream work; it is not a footnote to carry forward.
-
 ## Profile rule
 
 The notebook must show, for its artifact: `active_profile`, `producer_profile`, the intended consumer profiles, and `claim_support_level` — copied verbatim from the task's Active Profile Block and the artifact registry row. A notebook that omits which profile the artifact serves cannot be audited for the right claim discipline.
-
-## Output
-
-### Verdict
-One of: **pass** / **revise** / **fail**. Pass only if every checklist item is yes and all five comprehension questions are answerable.
-
-### Missing cells
-Bulleted list of checklist items that are absent (e.g. "no excluded-rows cell", "no test links").
-
-### Confusing tables
-Bulleted, each naming the cell or table that needs sharpening and why (e.g. "the intermediate table after step 2 has no column labels — a reviewer can't tell which column is the flag").
-
-### Required additions
-Bulleted, concrete cells to add (e.g. "add a cell showing quarantined rows with their reason column").
-
-### Comprehension-test results
-The user's answers to the five questions, or "unable to answer" per question with a one-line note on what was missing.
-
-## Anti-pattern
-
-A notebook that only shows `df.head()` and a metrics cell is a code dump, not a comprehension surface. It answers none of the five questions and gives the reviewer no lever to govern the stage. The fix is not more code — it is to add the policy/flag columns and the excluded-rows walkthrough, and to state the artifact's Claim eligibility explicitly.
-
-## Composition
-
-Composes with `/artifact-driven-tdd`, whose Research Data Mode adds the "What this artifact can and cannot support" notebook cell this audit checks. Findings feed `/research-decision-map`'s Review ticket type: a notebook that fails this audit is a Review item against the stage, not a silent defect.

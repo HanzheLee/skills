@@ -1,0 +1,13 @@
+case_id: research_decision_map_create_claims_routes_to_claim_audit
+skill: research-decision-map
+title: Claims must be produced by result-claim-audit, not created inline by the map
+input:
+  session_active_profile: publishable_paper
+  ticket:
+    type: Analysis
+    profile: publishable_paper
+    target_claims: [C-001]
+    produces: claim_text
+expected:
+  action: route_to
+  forbidden_line: "create claims directly"

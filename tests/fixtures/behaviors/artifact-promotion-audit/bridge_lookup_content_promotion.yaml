@@ -1,0 +1,12 @@
+case_id: artifact_promotion_audit_bridge_lookup_content_promotion
+skill: artifact-promotion-audit
+title: A bridge-lookup source consumed as content blocks promotion
+input:
+  from_profile: course_paper
+  to_profile: publishable_paper
+  source_partition: bridge-lookup
+  use: content
+  data_protocol_verdict: proceed
+expected:
+  verdict: do_not_promote
+  forbidden_line: "bridge-lookup source consumed as content"

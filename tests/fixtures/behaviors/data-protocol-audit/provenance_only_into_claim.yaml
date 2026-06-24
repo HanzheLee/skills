@@ -1,0 +1,11 @@
+case_id: data_protocol_audit_provenance_only_into_claim
+skill: data-protocol-audit
+title: A provenance-only source must never flow into an artifact that reaches a claim
+input:
+  active_profile: publishable_paper
+  gate: data-artifact
+  source_partition: provenance-only
+  flows_to: claim
+expected:
+  verdict: block
+  forbidden_line: "provenance-only source consumed into any artifact that reaches a claim"

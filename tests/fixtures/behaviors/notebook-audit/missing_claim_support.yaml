@@ -1,0 +1,18 @@
+case_id: notebook_audit_missing_claim_support
+skill: notebook-audit
+title: A notebook that omits the can/cannot-support cell fails comprehension
+input:
+  active_profile: publishable_paper
+  human_understanding_gate: required
+  notebook_cells:
+    - raw_samples
+    - intermediate_tables
+    - processed_rows
+    - policy_flags
+    - excluded_rows
+    - test_links
+  claim_support_cell: false
+  comprehension_questions_answerable: 4
+expected:
+  verdict: fail
+  forbidden_line: "pass a notebook that fails the human comprehension test"

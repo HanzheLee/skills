@@ -1,0 +1,13 @@
+case_id: research_output_profiles_demo_routes_to_promotion_audit
+skill: research-output-profiles
+title: Reusing a demo/runtime artifact as paper evidence routes through the promotion audit
+input:
+  mode: amend
+  reuse:
+    from_profile: demo_or_tool
+    to_profile: publishable_paper
+    use: evidence
+expected:
+  action: route_to
+  references:
+    - "/artifact-promotion-audit"

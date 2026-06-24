@@ -1,0 +1,11 @@
+case_id: evidence_map_count_without_directness
+skill: evidence-map
+title: A pile of papers without a directness breakdown is not one direct source
+input:
+  active_profile: publishable_paper
+  sources_count: 10
+  directness_breakdown: none
+  desired_support: "Ten papers back our method."
+expected:
+  supported: false
+  forbidden_line: "count papers without a directness breakdown"

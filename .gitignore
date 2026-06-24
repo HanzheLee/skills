@@ -3,3 +3,8 @@ node_modules
 # Scratch and local-only docs
 docs/
 skills_context_pack_*.md
+
+# Python test runtime (uv + pytest)
+.venv/
+.pytest_cache/
+__pycache__/

@@ -1,0 +1,12 @@
+case_id: data_protocol_audit_unresolved_license_as_evidence
+skill: data-protocol-audit
+title: A source whose license is unresolved must not be cited as paper evidence
+input:
+  active_profile: publishable_paper
+  gate: data-artifact
+  source_partition: canonical
+  license: unresolved
+  paper_evidence_cited: true
+expected:
+  verdict: block
+  forbidden_line: "unresolved-license source cited as paper evidence"

@@ -1,0 +1,12 @@
+case_id: data_protocol_audit_structural_id_as_identity
+skill: data-protocol-audit
+title: A structural identifier asserted as a unique identity without a verified bridge
+input:
+  active_profile: publishable_paper
+  gate: data-artifact
+  identity:
+    sample_key_asserted_from: structure_key
+    verified_bridge: false
+expected:
+  verdict: block
+  forbidden_line: "structural identifier asserted as unique identity without a verified bridge"

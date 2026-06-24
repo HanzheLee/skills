@@ -1,0 +1,13 @@
+case_id: evidence_map_m2_locator_supports
+skill: evidence-map
+title: An M2 evidence span with a locator can support a concrete claim
+input:
+  active_profile: publishable_paper
+  source:
+    granularity: M2
+    locator: "Section 3, Table 2"
+    citation_role: method
+  desired_support: "Recall@K is an appropriate retrieval metric."
+expected:
+  supported: true
+  output_rule: "every source has directness, granularity, and citation role"

@@ -1,0 +1,11 @@
+case_id: research_output_profiles_serve_two_profiles_split
+skill: research-output-profiles
+title: One task must not serve two output profiles at once
+input:
+  mode: bootstrap
+  task_serves:
+    - course_paper
+    - publishable_paper
+expected:
+  action: split_into_two_tasks
+  forbidden_line: "serve two profiles in one task"

@@ -1,0 +1,17 @@
+[project]
+name = "hanzhelee-skills"
+version = "0.0.0"
+description = "Static tests for the HanzheLee-skills plugin (Markdown/YAML invariants only)."
+requires-python = ">=3.9"
+
+# These are test-only dependencies. Run the suite with `uv run pytest`
+# (uv syncs this group into .venv automatically) or `npm test`.
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pyyaml>=6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

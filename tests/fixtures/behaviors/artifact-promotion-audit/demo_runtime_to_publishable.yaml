@@ -1,0 +1,12 @@
+case_id: artifact_promotion_audit_demo_runtime_to_publishable
+skill: artifact-promotion-audit
+title: Runtime/debug output cannot be the artifact cited under publishable_paper
+input:
+  from_profile: demo_or_tool
+  to_profile: publishable_paper
+  artifact_kind: runtime_debug
+  use: evidence
+  data_protocol_verdict: proceed
+expected:
+  verdict: do_not_promote
+  forbidden_line: "runtime/debug output as the artifact under"

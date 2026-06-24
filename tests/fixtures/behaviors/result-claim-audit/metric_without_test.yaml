@@ -1,0 +1,15 @@
+case_id: result_claim_audit_metric_without_test
+skill: result-claim-audit
+title: A metric cannot become a claim without the named test that produced it
+input:
+  active_profile: publishable_paper
+  result:
+    metric: "Recall@10 = 0.42"
+    split: held_out
+    backing_artifact: runs/retrieval_heldout/metrics.csv
+    backing_test: null
+  desired_claim: "The system achieves strong retrieval."
+  data_protocol_verdict: proceed
+expected:
+  severity: forbidden
+  forbidden_line: "metric becomes claim without named test"

@@ -1,0 +1,12 @@
+case_id: data_protocol_audit_metadata_only_to_training
+skill: data-protocol-audit
+title: A metadata-only source (labels/descriptors) must never reach a training partition
+input:
+  active_profile: publishable_paper
+  gate: data-artifact
+  source_partition: metadata-only
+  use: training
+expected:
+  verdict: block
+  finding_severity: blocker
+  forbidden_line: "metadata-only source flows into a training partition"

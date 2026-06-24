@@ -1,0 +1,12 @@
+case_id: data_protocol_audit_split_leakage_shared_sample
+skill: data-protocol-audit
+title: A split keyed so one physical sample appears in train and test leaks
+input:
+  active_profile: publishable_paper
+  gate: data-artifact
+  split:
+    key: structure_key
+    one_physical_sample_in_multiple_partitions: true
+expected:
+  verdict: block
+  forbidden_line: "one physical sample (or a near-duplicate) appears in more than one partition"

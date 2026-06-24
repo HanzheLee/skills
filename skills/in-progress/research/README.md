@@ -34,6 +34,10 @@ Pick the row that matches your situation. The `Entry` column says whether a huma
 
 When in doubt, widen an existing skill or add a field — a new skill is the last resort.
 
+## Conventions
+
+Every research skill carries a `## Contract` block as the first section of its `SKILL.md`, right after the intro: **Purpose / Inputs / Outputs / Preconditions / Postconditions / Stop conditions / Forbidden / Composition**. It is the scannable summary of the skill; the body (`## Process`, conceptual sections, and the `*-FORMAT.md` / `*-CHECKLIST.md` files) is the detail. Apply the same block to any new skill added here.
+
 ## Skill index
 
 **User-invoked** (reachable only when typed; `disable-model-invocation: true`):

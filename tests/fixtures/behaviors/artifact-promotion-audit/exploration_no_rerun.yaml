@@ -1,0 +1,11 @@
+case_id: artifact_promotion_audit_exploration_no_rerun
+skill: artifact-promotion-audit
+title: An exploration artifact with no eligible stricter-profile re-run is not promoted
+input:
+  from_profile: exploration
+  to_profile: publishable_paper
+  eligible_strict_rerun: false
+  data_protocol_verdict: proceed
+expected:
+  verdict: do_not_promote
+  forbidden_line: "exploration artifact with no eligible stricter-profile re-run"

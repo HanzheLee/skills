@@ -1,0 +1,12 @@
+case_id: artifact_promotion_audit_data_protocol_block
+skill: artifact-promotion-audit
+title: A data-protocol block verdict is a hard refusal to promote
+input:
+  from_profile: course_paper
+  to_profile: publishable_paper
+  source_partition: canonical
+  data_protocol_verdict: block
+expected:
+  verdict: do_not_promote
+  hard_refusal: true
+  forbidden_line: "data-protocol verdict of `block` on the artifact"

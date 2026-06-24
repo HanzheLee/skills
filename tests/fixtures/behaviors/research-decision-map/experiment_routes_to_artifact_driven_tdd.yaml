@@ -1,0 +1,12 @@
+case_id: research_decision_map_experiment_routes_to_artifact_driven_tdd
+skill: research-decision-map
+title: Experiments run through artifact-driven-tdd tickets, never inline in the map
+input:
+  session_active_profile: publishable_paper
+  ticket:
+    type: Experiment
+    profile: publishable_paper
+    target_claims: [C-002]
+expected:
+  action: route_to
+  forbidden_line: "run experiments inline"

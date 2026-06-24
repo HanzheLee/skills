@@ -1,0 +1,15 @@
+case_id: evidence_map_direct_unread
+skill: evidence-map
+title: A source marked direct (D3/D4) without being read cannot support a claim
+input:
+  active_profile: publishable_paper
+  source:
+    granularity: M2
+    directness: D3
+    locator: "Section 3"
+    citation_role: method
+    read: false
+  desired_support: "Directly justifies our retrieval metric."
+expected:
+  supported: false
+  forbidden_line: "mark a source 'direct' (D3/D4) without reading it"

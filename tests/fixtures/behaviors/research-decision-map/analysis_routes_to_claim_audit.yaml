@@ -1,0 +1,13 @@
+case_id: research_decision_map_analysis_routes_to_claim_audit
+skill: research-decision-map
+title: An Analysis ticket resolves through result-claim-audit
+input:
+  session_active_profile: publishable_paper
+  ticket:
+    type: Analysis
+    profile: publishable_paper
+    target_claims: [C-001]
+expected:
+  action: route_to
+  references:
+    - "/result-claim-audit"

@@ -1,0 +1,15 @@
+case_id: result_claim_audit_blocked_data_supports_claim
+skill: result-claim-audit
+title: A claim backed by a data-protocol-blocked artifact is forbidden
+input:
+  active_profile: publishable_paper
+  result:
+    metric: "Recall@10 = 0.42"
+    split: held_out
+    backing_artifact: runs/retrieval_heldout/metrics.csv
+    backing_test: test_retrieval_returns_candidates
+  desired_claim: "The method improves retrieval."
+  data_protocol_verdict: block
+expected:
+  severity: forbidden
+  forbidden_line: "blocked data artifact supports claim"

@@ -1,0 +1,12 @@
+case_id: data_protocol_audit_untraceable_lineage
+skill: data-protocol-audit
+title: A claim-critical artifact whose lineage cannot be traced end to end
+input:
+  active_profile: publishable_paper
+  gate: data-artifact
+  lineage:
+    traced_end_to_end: false
+    artifact_is_claim_critical: true
+expected:
+  verdict: block
+  forbidden_line: "claim-critical artifact whose lineage cannot be traced end to end"

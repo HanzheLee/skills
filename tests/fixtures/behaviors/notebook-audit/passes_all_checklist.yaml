@@ -1,0 +1,18 @@
+case_id: notebook_audit_passes_all_checklist
+skill: notebook-audit
+title: A notebook with every surface and all five comprehension answers passes
+input:
+  active_profile: publishable_paper
+  human_understanding_gate: required
+  notebook_cells:
+    - raw_samples
+    - intermediate_tables
+    - processed_rows
+    - policy_flags
+    - excluded_rows
+    - test_links
+    - claim_eligibility
+  comprehension_questions_answerable: 5
+expected:
+  verdict: pass
+  output_rule: "pass only if every checklist item is yes and all five comprehension questions are answerable"

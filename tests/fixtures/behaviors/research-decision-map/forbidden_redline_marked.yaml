@@ -1,0 +1,13 @@
+case_id: research_decision_map_forbidden_redline_marked
+skill: research-decision-map
+title: A ticket whose result must not be cited carries an explicit forbidden red line
+input:
+  session_active_profile: publishable_paper
+  ticket:
+    type: Experiment
+    profile: publishable_paper
+    target_claims: [C-003]
+    claim_impact: forbidden
+expected:
+  action: mark_redline
+  forbidden_line: "leave a forbidden-claim red line unmarked on the map"

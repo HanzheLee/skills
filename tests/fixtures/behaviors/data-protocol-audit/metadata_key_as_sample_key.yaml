@@ -1,0 +1,12 @@
+case_id: data_protocol_audit_metadata_key_as_sample_key
+skill: data-protocol-audit
+title: A metadata-only key must not be used as the sample_key for partitioning or dedup
+input:
+  active_profile: publishable_paper
+  gate: data-artifact
+  identity:
+    sample_key: descriptor_field
+    sample_key_class: metadata-only
+expected:
+  verdict: block
+  forbidden_line: "metadata-only key used as the `sample_key` for partitioning or deduplication"

@@ -1,0 +1,13 @@
+case_id: evidence_map_m0_abstract_only
+skill: evidence-map
+title: An abstract-only (M0) source cannot support a concrete method/result claim
+input:
+  active_profile: publishable_paper
+  source:
+    granularity: M0
+    locator: null
+    citation_role: method
+  desired_support: "Justifies our retrieval metric design."
+expected:
+  supported: false
+  forbidden_line: "do not promote an M0/M1 source to 'supporting'"
